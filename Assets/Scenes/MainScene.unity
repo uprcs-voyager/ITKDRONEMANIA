@@ -1893,6 +1893,7 @@ GameObject:
   - component: {fileID: 155721451}
   - component: {fileID: 155721456}
   - component: {fileID: 155721455}
+  - component: {fileID: 155721457}
   m_Layer: 0
   m_Name: PlayerDrone
   m_TagString: Untagged
@@ -2129,6 +2130,31 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &155721457
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 155721450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9d673a1bcada1040b4c8d869c94a04d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DroneSkinApplier
+  skins:
+  - displayName: default
+    bodyMaterial: {fileID: 0}
+    propMaterial: {fileID: 0}
+  - displayName: futuristik
+    bodyMaterial: {fileID: 2100000, guid: 6835dbdf4e2881247adaa765e14d109d, type: 2}
+    propMaterial: {fileID: 2100000, guid: 176cc4765adb3e144bacc35d3dfced3c, type: 2}
+  - displayName: industrial
+    bodyMaterial: {fileID: 2100000, guid: eaebf26b00228d84d98c56b1c74d938c, type: 2}
+    propMaterial: {fileID: 2100000, guid: 6069478ead2e9b145b9ef0eb1abeb129, type: 2}
+  bodyRenderer: {fileID: 0}
+  propRenderers: []
+  previewSkinIndex: -1
 --- !u!1 &166989862
 GameObject:
   m_ObjectHideFlags: 0
