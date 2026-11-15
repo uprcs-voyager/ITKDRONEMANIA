@@ -1921,11 +1921,11 @@ MonoBehaviour:
   thrustCurveExponent: 1.12
   motorSpoolSpeed: 22
   airModeIdleThrottle: 0.02
-  rcRatePitchRoll: 0.99
-  superRatePitchRoll: 0.174
+  rcRatePitchRoll: 1.05
+  superRatePitchRoll: 0.222
   rcExpoPitchRoll: 0.124
-  rcRateYaw: 0.84
-  superRateYaw: 0.118
+  rcRateYaw: 1.05
+  superRateYaw: 0.195
   rcExpoYaw: 0.13
   pGain: 25
   iGain: 8

@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems; // Wajib untuk navigasi Gamepad / Xbox Controller
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -36,7 +37,12 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject sessionFirstSelected;
     [SerializeField] private GameObject settingsFirstSelected;
     [SerializeField] private GameObject leaderboardFirstSelected;
+    [SerializeField] private GameObject skinSelectsFirstSelected;
     [SerializeField] private GameObject wipFirstSelected;
+
+    [Header("Skin Selects Shortcut Buttons (LB / RB)")]
+    [SerializeField] private Button skinLeftArrowButton;
+    [SerializeField] private Button skinRightArrowButton;
 
     [Header("Extra Settings Controls")]
     [SerializeField] private Toggle osdToggle;
@@ -44,6 +50,8 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private TextMeshProUGUI timeLimitText;
 
     private GameMode selectedMode = GameMode.TimeAttack;
+
+    private GameObject lastSelectedMainButton;
 
 
 
@@ -59,28 +67,104 @@ public class MainMenu : MonoBehaviour
         ShowMain();
     }
 
+    private void Update()
+    {
+        HandleControllerNavigation();
+    }
+
+    private void HandleControllerNavigation()
+    {
+        Gamepad pad = Gamepad.current;
+        Keyboard kb = Keyboard.current;
+
+        // 1 Tombol Back (Gamepad B / buttonEast atau Keyboard ESC) saat berada di sub-panel
+        bool backPressed = (pad != null && pad.buttonEast.wasPressedThisFrame)
+                        || (kb != null && kb.escapeKey.wasPressedThisFrame);
+
+        if (backPressed && !IsPanelActive(mainPanel))
+        {
+            ShowMain();
+            return;
+        }
+
+        // 2 shortcut LB / RB untuk ganti skin saat panel Skin Selects aktif
+        if (pad != null && IsPanelActive(skinSelectsPanel))
+        {
+            if (pad.leftShoulder.wasPressedThisFrame && skinLeftArrowButton != null)
+            {
+                skinLeftArrowButton.onClick.Invoke();
+            }
+            else if (pad.rightShoulder.wasPressedThisFrame && skinRightArrowButton != null)
+            {
+                skinRightArrowButton.onClick.Invoke();
+            }
+        }
+
+        // 3 Pulihkan fokus jika sempat hilang akibat klik mouse lalu pemain memakai Gamepad
+        if (pad != null && EventSystem.current != null && EventSystem.current.currentSelectedGameObject == null)
+        {
+            bool padInputDetected = pad.dpad.ReadValue().sqrMagnitude > 0.01f
+                                 || pad.leftStick.ReadValue().sqrMagnitude > 0.04f
+                                 || pad.buttonSouth.wasPressedThisFrame;
+
+            if (padInputDetected)
+            {
+                RestoreActivePanelFocus();
+            }
+        }
+    }
+
+    private void RestoreActivePanelFocus()
+    {
+        if (IsPanelActive(mainPanel)) SetControllerFocus(mainFirstSelected);
+        else if (IsPanelActive(sessionPanel)) SetControllerFocus(sessionFirstSelected);
+        else if (IsPanelActive(settingsPanel)) SetControllerFocus(settingsFirstSelected);
+        else if (IsPanelActive(leaderboardPanel)) SetControllerFocus(leaderboardFirstSelected);
+        else if (IsPanelActive(skinSelectsPanel)) SetControllerFocus(skinSelectsFirstSelected);
+        else if (IsPanelActive(wipPanel)) SetControllerFocus(wipFirstSelected);
+    }
+
+    private static bool IsPanelActive(GameObject panel)
+    {
+        return panel != null && panel.activeInHierarchy;
+    }
+
+
+
+
     // ---------------- Navigasi Panel ----------------
 
     public void ShowMain()
     {
         ShowOnly(mainPanel);
-        SetControllerFocus(mainFirstSelected);
+        // Kembalikan fokus ke tombol terakhir, jika tidak ada gunakan tombol default pertama
+        if (lastSelectedMainButton != null && lastSelectedMainButton.activeInHierarchy)
+        {
+            SetControllerFocus(lastSelectedMainButton);
+        }
+        else
+        {
+            SetControllerFocus(mainFirstSelected);
+        }
     }
 
     public void ShowSession()
     {
+        if (EventSystem.current != null) lastSelectedMainButton = EventSystem.current.currentSelectedGameObject;
         ShowOnly(sessionPanel);
         SetControllerFocus(sessionFirstSelected);
     }
 
     public void ShowSettings()
     {
+        if (EventSystem.current != null) lastSelectedMainButton = EventSystem.current.currentSelectedGameObject;
         ShowOnly(settingsPanel);
         SetControllerFocus(settingsFirstSelected);
     }
 
     public void ShowLeaderboard()
     {
+        if (EventSystem.current != null) lastSelectedMainButton = EventSystem.current.currentSelectedGameObject;
         ShowOnly(leaderboardPanel);
         UpdateLeaderboardDisplay();
         SetControllerFocus(leaderboardFirstSelected);
@@ -90,8 +174,9 @@ public class MainMenu : MonoBehaviour
 
     public void ShowSkinSelects()
     {
+        if (EventSystem.current != null) lastSelectedMainButton = EventSystem.current.currentSelectedGameObject;
         ShowOnly(skinSelectsPanel);
-        //SetControllerFocus(skinSelectsFirstSelected);
+        SetControllerFocus(skinSelectsFirstSelected);
     }
         
     public void ShowCollectibles() => ShowWorkInProgress("COLLECTIBLES");
@@ -219,11 +304,11 @@ public class MainMenu : MonoBehaviour
 
     private void SyncExtraSettings()
     {
-        // 1. Load OSD Toggle (Default: 1 / Aktif)
+        // 1 Load OSD Toggle (Default: 1 / Aktif)
         bool isOsdOn = PlayerPrefs.GetInt("OSD_Enabled", 1) == 1;
         if (osdToggle != null) osdToggle.isOn = isOsdOn;
 
-        // 2. Load Time Limit (Default: 60 detik)
+        // 2 Load Time Limit (Default: 60 detik)
         float savedTimeLimit = PlayerPrefs.GetFloat("TimeLimit", 60f);
         if (timeLimitSlider != null)
         {
