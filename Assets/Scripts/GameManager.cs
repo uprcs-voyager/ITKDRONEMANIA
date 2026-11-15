@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 using System;
 using System.Collections.Generic;
 
@@ -106,7 +107,10 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.R))
+        // Quick Restart: Tombol R (Keyboard) atau Tombol X/Kotak (Gamepad buttonWest)
+        // Diblokir saat sedang membuka Pause Menu (Time.timeScale == 0 && IsGameActive) agar tidak tertekan tidak sengaja
+        bool isPaused = IsGameActive && Mathf.Approximately(Time.timeScale, 0f);
+        if (!isPaused && IsQuickRestartPressed())
         {
             RestartGame();
             return;
@@ -131,6 +135,14 @@ public class GameManager : MonoBehaviour
             }
         }
     }
+
+    private bool IsQuickRestartPressed()
+    {
+        bool keyR = Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame;
+        bool padX = Gamepad.current != null && Gamepad.current.buttonWest.wasPressedThisFrame;
+        return keyR || padX;
+    }
+
 
     public void RegisterCheckpointPassed()
     {
