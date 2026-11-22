@@ -1,4 +1,7 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement; // buat reload scene (Retry)
 using UnityEngine.UI;
 using TMPro;                        // Buat TextMeshPro ini buat kata kata di menunya itu 
@@ -12,6 +15,13 @@ public class PauseMenu : MonoBehaviour
     public GameObject personalleaderboardcontainer;
     [SerializeField] private GameObject wincontainer;
     [SerializeField] private GameObject failcontainer;
+
+    [SerializeField] private GameObject pauseFirstSelected;
+    [SerializeField] private GameObject settingsFirstSelected;
+    [SerializeField] private GameObject sessionFirstSelected;
+    [SerializeField] private GameObject leaderboardFirstSelected;
+    [SerializeField] private GameObject winFirstSelected;
+    [SerializeField] private GameObject failFirstSelected;
 
     [Header("Post-Win UI Elements")]
     [SerializeField] private TMP_Text winTimeText;
@@ -38,9 +48,12 @@ public class PauseMenu : MonoBehaviour
     public TextMeshProUGUI osdTransparencyText;
 
     private bool hasHandledGameOver = false;
+    private Coroutine focusCoroutine;
 
     private void Update()
     {
+        Gamepad pad = Gamepad.current;
+        Keyboard kb = Keyboard.current;
         // 1. Jika permainan berakhir (Kalah/Menang), kunci input ESC dan tampilkan UI Game Over
         if (GameManager.Instance != null && !GameManager.Instance.IsGameActive)
         {
@@ -48,39 +61,152 @@ public class PauseMenu : MonoBehaviour
             {
                 HandleGameOverUI();
             }
+            // Jika pemain membuka Leaderboard dari layar Win/ Fail, izinkan tombol B / ESC untuk kembali ke layar hasil
+            bool gameOverBackPressed = (pad != null && pad.buttonEast.wasPressedThisFrame)
+                                    || (kb != null && kb.escapeKey.wasPressedThisFrame);
+
+            if (gameOverBackPressed && IsPanelActive(personalleaderboardcontainer))
+            {
+                backbutton();
+            }
+
+            HandleMouseToGamepadFocusRecovery(pad);
             return; // Menghentikan eksekusi di sini agar tombol ESC tidak bisa membuka pause menu
         }
 
-        // 2. Kontrol Input Tombol ESC (Hanya aktif selama sesi penerbangan berlangsung)
-        if (Input.GetKeyDown(KeyCode.Escape))
+        // 2. Kontrol Pause & Navigasi Selama Sesi Penerbangan Berlangsung
+        bool pauseTogglePressed = (kb != null && kb.escapeKey.wasPressedThisFrame)
+                               || (pad != null && pad.startButton.wasPressedThisFrame);
+
+        bool cancelPressed = (pad != null && pad.buttonEast.wasPressedThisFrame);
+
+        if (pauseTogglePressed)
         {
-            if (settingscontainer != null && settingscontainer.activeSelf)
+            if (IsInAnySubContainer())
             {
                 backbutton();
             }
-            else if (sessioncontainer != null && sessioncontainer.activeSelf)
-            {
-                backbutton();
-            }
-            else if (personalleaderboardcontainer != null && personalleaderboardcontainer.activeSelf)
-            {
-                backbutton();
-            }
-            else if (pausecontainer.activeSelf)
+            else if (IsPanelActive(pausecontainer))
             {
                 resumebutton();
             }
             else
             {
-                pausecontainer.SetActive(true);
-                Time.timeScale = 0f;
+                OpenPauseMenu();
             }
+        }
+        else if (cancelPressed)
+        {
+            if (IsInAnySubContainer())
+            {
+                backbutton();
+            }
+            else if (IsPanelActive(pausecontainer))
+            {
+                resumebutton();
+            }
+        }
+
+        HandleMouseToGamepadFocusRecovery(pad);
+    }
+
+    private void HandleMouseToGamepadFocusRecovery(Gamepad pad)
+    {
+        if (pad == null || EventSystem.current == null) return;
+        if (EventSystem.current.currentSelectedGameObject != null) return;
+
+        bool padInputDetected = pad.dpad.ReadValue().sqrMagnitude > 0.01f
+                             || pad.leftStick.ReadValue().sqrMagnitude > 0.04f
+                             || pad.buttonSouth.wasPressedThisFrame;
+
+        if (!padInputDetected) return;
+
+        if (IsPanelActive(settingscontainer)) SetControllerFocus(settingsFirstSelected);
+        else if (IsPanelActive(sessioncontainer)) SetControllerFocus(sessionFirstSelected);
+        else if (IsPanelActive(personalleaderboardcontainer)) SetControllerFocus(leaderboardFirstSelected);
+        else if (IsPanelActive(pausecontainer)) SetControllerFocus(pauseFirstSelected);
+        else if (IsPanelActive(wincontainer)) SetControllerFocus(winFirstSelected);
+        else if (IsPanelActive(failcontainer)) SetControllerFocus(failFirstSelected);
+    }
+
+
+
+   
+
+    private void SetControllerFocus(GameObject targetButton)
+    {
+        if (EventSystem.current == null || targetButton == null) return;
+
+        if (focusCoroutine != null)
+        {
+            StopCoroutine(focusCoroutine);
+        }
+        focusCoroutine = StartCoroutine(SelectButtonNextFrame(targetButton));
+    }
+
+    private IEnumerator SelectButtonNextFrame(GameObject targetButton)
+    {
+        // Tunggu 1 frame agar komponen Selectable di panel yang baru diaktifkan selesai OnEnable()
+        // yield return null tetap berjalan meskipun Time.timeScale == 0f
+        yield return null;
+
+        if (EventSystem.current != null && targetButton != null && targetButton.activeInHierarchy)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(targetButton);
+        }
+        focusCoroutine = null;
+    }
+
+    private void ClearControllerFocus()
+    {
+        if (focusCoroutine != null)
+        {
+            StopCoroutine(focusCoroutine);
+            focusCoroutine = null;
+        }
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
         }
     }
 
-    private void Start()
-    {
+    // ---------------- Helper Panel ----------------
 
+    private void SetAllContainersInactive()
+    {
+        if (pausecontainer != null) pausecontainer.SetActive(false);
+        if (settingscontainer != null) settingscontainer.SetActive(false);
+        if (sessioncontainer != null) sessioncontainer.SetActive(false);
+        if (personalleaderboardcontainer != null) personalleaderboardcontainer.SetActive(false);
+        if (wincontainer != null) wincontainer.SetActive(false);
+        if (failcontainer != null) failcontainer.SetActive(false);
+    }
+
+    private bool IsInAnySubContainer()
+    {
+        return IsPanelActive(settingscontainer)
+            || IsPanelActive(sessioncontainer)
+            || IsPanelActive(personalleaderboardcontainer);
+    }
+
+    private static bool IsPanelActive(GameObject panel)
+    {
+        return panel != null && panel.activeInHierarchy;
+    }
+
+    private void OpenPauseMenu()
+    {
+        SetAllContainersInactive();
+        if (pausecontainer != null) pausecontainer.SetActive(true);
+        Time.timeScale = 0f;
+        SetControllerFocus(pauseFirstSelected);
+    }
+
+    private void Start()
+
+    {
+        SetAllContainersInactive();
         if (wincontainer != null) wincontainer.SetActive(false);
         if (failcontainer != null) failcontainer.SetActive(false);
 
@@ -140,6 +266,7 @@ public class PauseMenu : MonoBehaviour
         if (sessioncontainer != null) sessioncontainer.SetActive(false);
         if (personalleaderboardcontainer != null) personalleaderboardcontainer.SetActive(false);
 
+        SetAllContainersInactive();
         // Hentikan fisika game saat game over
         Time.timeScale = 0f;
 
@@ -156,6 +283,7 @@ public class PauseMenu : MonoBehaviour
             
             if (winAvgSpeedText != null) 
                 winAvgSpeedText.text = $"Rata-rata Kecepatan: {GameManager.Instance.AverageSpeedKmh:F1} km/jam";
+            SetControllerFocus(winFirstSelected);
         }
         else
         {
@@ -181,6 +309,7 @@ public class PauseMenu : MonoBehaviour
 
             if (failAvgSpeedText != null) 
                 failAvgSpeedText.text = $"{GameManager.Instance.AverageSpeedKmh:F1} km/jam";
+            SetControllerFocus(failFirstSelected);
         }
     }
 
@@ -190,6 +319,12 @@ public class PauseMenu : MonoBehaviour
         if (sessioncontainer != null) sessioncontainer.SetActive(false);
         if (personalleaderboardcontainer != null) personalleaderboardcontainer.SetActive(false);
         Time.timeScale = 1f;
+        ClearControllerFocus();
+
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+        }
     }
 
     public void retrybutton()
@@ -200,37 +335,34 @@ public class PauseMenu : MonoBehaviour
 
     public void settingsbutton()
     {
-        pausecontainer.SetActive(false);
-        if (settingscontainer != null) settingscontainer.SetActive(false);
-        if (sessioncontainer != null) sessioncontainer.SetActive(false);
-        if (settingscontainer != null) settingscontainer.SetActive(true);
-        if (personalleaderboardcontainer != null) personalleaderboardcontainer.SetActive(false);
+        SetAllContainersInactive();
+        if (settingscontainer != null)
+        {
+            settingscontainer.SetActive(true);
+            SetControllerFocus(settingsFirstSelected);
+        }
     }
 
 
 
     public void sessionbutton()
     {
-        pausecontainer.SetActive(false);
-        if (settingscontainer != null) settingscontainer.SetActive(false);
-        if (personalleaderboardcontainer != null) personalleaderboardcontainer.SetActive(false);
-        if (sessioncontainer != null) sessioncontainer.SetActive(true);
+        SetAllContainersInactive();
+        if (sessioncontainer != null)
+        {
+            sessioncontainer.SetActive(true);
+            SetControllerFocus(sessionFirstSelected);
+        }
     }
 
     public void leaderboardbutton()
     {
-        if (pausecontainer != null) pausecontainer.SetActive(false);
-        if (settingscontainer != null) settingscontainer.SetActive(false);
-        if (sessioncontainer != null) sessioncontainer.SetActive(false);
-
-        // Matikan win & fail container agar tidak menumpuk dengan leaderboard
-        if (wincontainer != null) wincontainer.SetActive(false);
-        if (failcontainer != null) failcontainer.SetActive(false);
-
+        SetAllContainersInactive();
         if (personalleaderboardcontainer != null)
         {
             personalleaderboardcontainer.SetActive(true);
             UpdateLeaderboardDisplay();
+            SetControllerFocus(leaderboardFirstSelected);
         }
     }
 
@@ -256,14 +388,24 @@ public class PauseMenu : MonoBehaviour
         if (GameManager.Instance != null && !GameManager.Instance.IsGameActive)
         {
             if (GameManager.Instance.IsWon && wincontainer != null)
+            {
                 wincontainer.SetActive(true);
+                SetControllerFocus(winFirstSelected);
+            }
             else if (!GameManager.Instance.IsWon && failcontainer != null)
+            {
                 failcontainer.SetActive(true);
+                SetControllerFocus(failFirstSelected);
+            }
         }
         else
         {
             // Jika sesi biasa (Pause), kembali ke Pause Menu
-            if (pausecontainer != null) pausecontainer.SetActive(true);
+            if (pausecontainer != null)
+            {
+                pausecontainer.SetActive(true);
+                SetControllerFocus(pauseFirstSelected);
+            }
         }
     }
 
@@ -346,7 +488,7 @@ public class PauseMenu : MonoBehaviour
         }
         PlayerPrefs.SetFloat("TimeLimit", value);
         PlayerPrefs.Save();
-    }
+    }   
 
 
 

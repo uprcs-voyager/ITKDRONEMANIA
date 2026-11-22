@@ -113,6 +113,13 @@ public class FPVRacingDrone : MonoBehaviour
     public float InputPitch => pitchRollInput.y;
     public float InputRoll => pitchRollInput.x;
 
+    // Dipakai SimpleDroneController untuk mengambil alih kontrol
+    public bool ExternalControl { get; set; }
+    public void SetExternalThrottle(float throttle01)
+    {
+        currentSmoothedThrottle = Mathf.Clamp01(throttle01);
+    }
+
     /// Throttle (0..1) yang menghasilkan gaya dorong sama dengan berat drone.
     private float HoverThrottle
     {
@@ -145,13 +152,13 @@ public class FPVRacingDrone : MonoBehaviour
 
     private void Update()
     {
-        if (isDestroyed) return;
+        if (isDestroyed || ExternalControl) return;
         ReadInputs();
     }
 
     private void FixedUpdate()
     {
-        if (isDestroyed) return;
+         if (isDestroyed || ExternalControl) return;
 
         UpdateMotorThrust();
         ApplyBetaflightSuperRatesPID();

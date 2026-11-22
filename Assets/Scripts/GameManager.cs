@@ -4,6 +4,9 @@ using UnityEngine.InputSystem;
 using System;
 using System.Collections.Generic;
 
+
+
+
 public enum GameMode
 {
     TimeAttack,
@@ -44,6 +47,10 @@ public class GameManager : MonoBehaviour
     public bool IsWon { get; private set; } = false;
     public string FailReason { get; private set; } = "";
     public int FinalScore { get; private set; } = 0;
+
+    // on game lose and win 
+    public event Action OnGameWonEvent;
+    public event Action OnGameLostEvent;
 
     // Property Publik Telemetri
     public float TimeSpent => timeSpent;
@@ -167,7 +174,9 @@ public class GameManager : MonoBehaviour
 
     public void OnGameWon()
     {
-        if (SelectedMode == GameMode.FreeRoam) return;
+
+
+        if (!IsGameActive || SelectedMode == GameMode.FreeRoam) return;
 
         IsGameActive = false;
         IsWon = true;
@@ -193,6 +202,7 @@ public class GameManager : MonoBehaviour
                 LeaderboardData.RemoveAt(LeaderboardData.Count - 1);
             }
         }
+        OnGameWonEvent?.Invoke();
     }
 
     public void OnGameLost(string reason, float impactSpeed = 0f)
@@ -204,6 +214,8 @@ public class GameManager : MonoBehaviour
         FailReason = reason;
         FinalScore = 0;
         ImpactSpeedKmh = impactSpeed;
+
+        OnGameLostEvent?.Invoke();
     }
 
     public void SetModeAndStart(GameMode mode)

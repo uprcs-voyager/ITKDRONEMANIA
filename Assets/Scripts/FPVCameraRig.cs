@@ -104,7 +104,7 @@ public class FPVCameraRig : MonoBehaviour
     [Header("FPV Camera Tilt (Uptilt)")]
     [Tooltip("Sudut mendongak kamera terhadap frame drone. Nilai 25 - 35 derajat ideal untuk FPV racing.")]
     [Range(0f, 60f)]
-    [SerializeField] private float cameraTiltAngle = 30f;
+    [SerializeField] private float cameraTiltAngle = 41.6f;
 
     [Header("Lensa")]
     [SerializeField] private float nearClip = 0.05f;
