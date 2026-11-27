@@ -13,7 +13,12 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject settingsPanel;
     [SerializeField] private GameObject leaderboardPanel;
     [SerializeField] private GameObject skinSelectsPanel;
+    [SerializeField] private GameObject collectiblesPanel;
+    [SerializeField] private GameObject progressionPanel;
+    [SerializeField] private GameObject currencyPanel;
+
     [SerializeField] private GameObject wipPanel; // Panel untuk fitur On Progress
+
 
     [Header("Start Session")]
     [Tooltip("Teks yang menampilkan mode terpilih, contoh: MODE: TIME ATTACK")]
@@ -38,11 +43,23 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject settingsFirstSelected;
     [SerializeField] private GameObject leaderboardFirstSelected;
     [SerializeField] private GameObject skinSelectsFirstSelected;
+    [SerializeField] private GameObject collectiblesFirstSelected;
+    [SerializeField] private GameObject progressionFirstSelected;
+    [SerializeField] private GameObject currencyFirstSelected;
     [SerializeField] private GameObject wipFirstSelected;
 
     [Header("Skin Selects Shortcut Buttons (LB / RB)")]
     [SerializeField] private Button skinLeftArrowButton;
     [SerializeField] private Button skinRightArrowButton;
+
+    [Header("Collectibles Shortcut Buttons (LB / RB)")]
+    [SerializeField] private Button collectiblesLeftArrowButton;
+    [SerializeField] private Button collectiblesRightArrowButton;
+
+
+    [Header("Progression Shortcut Buttons (LB / RB)")]
+    [SerializeField] private Button progressionLeftArrowButton;
+    [SerializeField] private Button progressionRightArrowButton;
 
     [Header("Extra Settings Controls")]
     [SerializeField] private Toggle osdToggle;
@@ -98,7 +115,38 @@ public class MainMenu : MonoBehaviour
             {
                 skinRightArrowButton.onClick.Invoke();
             }
+
+           
         }
+
+
+        // shortcut for collectibles
+        if (pad != null && IsPanelActive(collectiblesPanel))
+        {
+            if (pad.leftShoulder.wasPressedThisFrame && collectiblesLeftArrowButton != null)
+            {
+                collectiblesLeftArrowButton.onClick.Invoke();
+            }
+            else if (pad.rightShoulder.wasPressedThisFrame && collectiblesRightArrowButton != null)
+            {
+                collectiblesRightArrowButton.onClick.Invoke();
+            }
+        }
+
+        // shortcut for progression
+        if (pad != null && IsPanelActive(progressionPanel))
+        {
+            if (pad.leftShoulder.wasPressedThisFrame && progressionLeftArrowButton != null)
+            {
+                progressionLeftArrowButton.onClick.Invoke();
+            }
+            else if (pad.rightShoulder.wasPressedThisFrame && progressionRightArrowButton != null)
+            {
+                progressionRightArrowButton.onClick.Invoke();
+            }
+        }
+
+
 
         // 3 Pulihkan fokus jika sempat hilang akibat klik mouse lalu pemain memakai Gamepad
         if (pad != null && EventSystem.current != null && EventSystem.current.currentSelectedGameObject == null)
@@ -122,6 +170,9 @@ public class MainMenu : MonoBehaviour
         else if (IsPanelActive(leaderboardPanel)) SetControllerFocus(leaderboardFirstSelected);
         else if (IsPanelActive(skinSelectsPanel)) SetControllerFocus(skinSelectsFirstSelected);
         else if (IsPanelActive(wipPanel)) SetControllerFocus(wipFirstSelected);
+        else if (IsPanelActive(collectiblesPanel)) SetControllerFocus(collectiblesFirstSelected);
+        else if (IsPanelActive(progressionPanel)) SetControllerFocus(progressionFirstSelected);
+        else if (IsPanelActive(currencyPanel)) SetControllerFocus(currencyFirstSelected);
     }
 
     private static bool IsPanelActive(GameObject panel)
@@ -178,9 +229,27 @@ public class MainMenu : MonoBehaviour
         ShowOnly(skinSelectsPanel);
         SetControllerFocus(skinSelectsFirstSelected);
     }
-        
-    public void ShowCollectibles() => ShowWorkInProgress("COLLECTIBLES");
-    public void ShowProgression() => ShowWorkInProgress("PROGRESSION");
+
+    public void ShowCollectibles()
+    {
+        if (EventSystem.current != null) lastSelectedMainButton = EventSystem.current.currentSelectedGameObject;
+        ShowOnly(collectiblesPanel);
+        SetControllerFocus(collectiblesFirstSelected);
+    }
+
+    public void ShowProgression()
+    {
+        if (EventSystem.current != null) lastSelectedMainButton = EventSystem.current.currentSelectedGameObject;
+        ShowOnly(progressionPanel);
+        SetControllerFocus(progressionFirstSelected);
+    }
+
+    public void ShowCurrency()
+    {
+        if (EventSystem.current != null) lastSelectedMainButton = EventSystem.current.currentSelectedGameObject;
+        ShowOnly(currencyPanel);
+        SetControllerFocus(currencyFirstSelected);
+    }
 
     private void ShowWorkInProgress(string featureName)
     {
@@ -200,6 +269,9 @@ public class MainMenu : MonoBehaviour
         SetActive(leaderboardPanel, target == leaderboardPanel);
         SetActive(wipPanel, target == wipPanel);
         SetActive(skinSelectsPanel, target == skinSelectsPanel);
+        SetActive(collectiblesPanel, target == collectiblesPanel);
+        SetActive(progressionPanel, target == progressionPanel);
+        SetActive(currencyPanel, target == currencyPanel);
     }
 
     private static void SetActive(GameObject go, bool active)
