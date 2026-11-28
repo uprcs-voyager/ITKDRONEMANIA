@@ -32,7 +32,11 @@ public class GameManager : MonoBehaviour
     [Header("Pengaturan Time Attack")]
     [SerializeField] private float timeLimitSeconds = 60f;       // Batas waktu awal 60 detik
     [SerializeField] private float extraTimePerCheckpoint = 5f;  // Bonus waktu per ring (+5 detik)
-    [SerializeField] private int scorePerSecondRemaining = 100; 
+    [SerializeField] private int scorePerSecondRemaining = 100;
+
+    [Header("Pengaturan Free Roam")]
+    [Tooltip("Layer rintangan yang akan dihilangkan pada mode Free Roam (otomatis mendeteksi layer 'Obstacle' jika dibiarkan Nothing)")]
+    [SerializeField] private LayerMask obstacleLayer;
 
     private float timeRemaining;
     private int totalCheckpoints;
@@ -108,6 +112,8 @@ public class GameManager : MonoBehaviour
                 finish.gameObject.SetActive(false);
             }
 
+            SetObstaclesActive(false);
+
             totalCheckpoints = 0;
 
             // Reset progres sesi ke 0 dan aktifkan seluruh objek collectibles di map
@@ -129,6 +135,43 @@ public class GameManager : MonoBehaviour
             }
             TotalCollectibles = 0;
         }
+    }
+
+
+    private void SetObstaclesActive(bool isActive)
+    {
+        int mask = ResolveObstacleLayerMask();
+        if (mask == 0) return;
+
+        GameObject[] allObjects = FindObjectsByType<GameObject>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        foreach (var obj in allObjects)
+        {
+            if (!obj.scene.IsValid()) continue;
+
+            if (((1 << obj.layer) & mask) != 0)
+            {
+                obj.SetActive(isActive);
+            }
+        }
+    }
+
+    private int ResolveObstacleLayerMask()
+    {
+        if (obstacleLayer.value != 0)
+        {
+            return obstacleLayer.value;
+        }
+
+        for (int i = 0; i < 32; i++)
+        {
+            if (string.Equals(LayerMask.LayerToName(i), "Obstacle", StringComparison.OrdinalIgnoreCase))
+            {
+                return 1 << i;
+            }
+        }
+
+        Debug.LogWarning("[GameManager] Layer 'Obstacle' tidak ditemukan di pengaturan Layers Unity!");
+        return 0;
     }
 
     public void SetTimeLimit(float seconds)

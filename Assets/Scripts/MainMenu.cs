@@ -16,6 +16,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject collectiblesPanel;
     [SerializeField] private GameObject progressionPanel;
     [SerializeField] private GameObject currencyPanel;
+    [SerializeField] private GameObject creditsPanel;
 
     [SerializeField] private GameObject wipPanel; // Panel untuk fitur On Progress
 
@@ -46,6 +47,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject collectiblesFirstSelected;
     [SerializeField] private GameObject progressionFirstSelected;
     [SerializeField] private GameObject currencyFirstSelected;
+    [SerializeField] private GameObject creditsFirstSelected;
     [SerializeField] private GameObject wipFirstSelected;
 
     [Header("Skin Selects Shortcut Buttons (LB / RB)")]
@@ -173,6 +175,7 @@ public class MainMenu : MonoBehaviour
         else if (IsPanelActive(collectiblesPanel)) SetControllerFocus(collectiblesFirstSelected);
         else if (IsPanelActive(progressionPanel)) SetControllerFocus(progressionFirstSelected);
         else if (IsPanelActive(currencyPanel)) SetControllerFocus(currencyFirstSelected);
+        else if (IsPanelActive(creditsPanel)) SetControllerFocus(creditsFirstSelected);
     }
 
     private static bool IsPanelActive(GameObject panel)
@@ -251,6 +254,13 @@ public class MainMenu : MonoBehaviour
         SetControllerFocus(currencyFirstSelected);
     }
 
+    public void ShowCredits()
+    {
+        if (EventSystem.current != null) lastSelectedMainButton = EventSystem.current.currentSelectedGameObject;
+        ShowOnly(creditsPanel);
+        SetControllerFocus(creditsFirstSelected);
+    }
+
     private void ShowWorkInProgress(string featureName)
     {
         ShowOnly(wipPanel);
@@ -272,6 +282,7 @@ public class MainMenu : MonoBehaviour
         SetActive(collectiblesPanel, target == collectiblesPanel);
         SetActive(progressionPanel, target == progressionPanel);
         SetActive(currencyPanel, target == currencyPanel);
+        SetActive(creditsPanel, target == creditsPanel);
     }
 
     private static void SetActive(GameObject go, bool active)
