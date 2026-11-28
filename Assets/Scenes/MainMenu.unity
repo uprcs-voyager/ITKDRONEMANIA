@@ -8755,7 +8755,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 446ea1ebfb7a4814294a2c25b0d86138, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MidtransPaymentMenu
-  sandboxServerKey: SB-Mid-server-f228bXbcZ4HPZR5BKybzryR9
+  sandboxServerKey: 
   packageDroneMoney: 50
   packagePriceIdr: 20000
   buyActionButton: {fileID: 1516013771}
