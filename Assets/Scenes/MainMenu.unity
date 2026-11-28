@@ -823,7 +823,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 631, y: 379}
+  m_AnchoredPosition: {x: 487, y: 435}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &132278036
@@ -4908,7 +4908,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3493868150027721595, guid: fb48f86b948e6c34c9d1772f959aa990, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -817
+      value: -679
       objectReference: {fileID: 0}
     - target: {fileID: 3493868150027721595, guid: fb48f86b948e6c34c9d1772f959aa990, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -7074,7 +7074,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1173360847
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7091,7 +7091,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 631, y: 379}
+  m_AnchoredPosition: {x: 413, y: 379}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1173360848
@@ -8755,7 +8755,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 446ea1ebfb7a4814294a2c25b0d86138, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MidtransPaymentMenu
-  sandboxServerKey: 
+  sandboxServerKey: SB-Mid-server-f228bXbcZ4HPZR5BKybzryR9
   packageDroneMoney: 50
   packagePriceIdr: 20000
   buyActionButton: {fileID: 1516013771}
@@ -10744,7 +10744,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 613, y: 379}
+  m_AnchoredPosition: {x: 502, y: 379}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1661952287

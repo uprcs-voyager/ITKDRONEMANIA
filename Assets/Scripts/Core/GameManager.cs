@@ -21,13 +21,33 @@ public class LeaderboardEntry
     public string timestamp;     // Jam pencapaian (misal: 22:45)
 }
 
+[System.Serializable]
+public class LeaderboardSaveData
+{
+    public List<LeaderboardEntry> entries = new List<LeaderboardEntry>();
+}
+
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
     public static GameMode SelectedMode = GameMode.TimeAttack;
 
-    // list statis supaya data leaderboard nggak hilang pas game nya di restart (scene reload)
-    public static List<LeaderboardEntry> LeaderboardData = new List<LeaderboardEntry>();
+
+    private const string LeaderboardPrefsKey = "ITKDM_Leaderboard_V1";
+    private static List<LeaderboardEntry> leaderboardData;
+    private static bool isLeaderboardLoaded = false;
+
+    public static List<LeaderboardEntry> LeaderboardData
+    {
+        get
+        {
+            if (!isLeaderboardLoaded)
+            {
+                LoadLeaderboard();
+            }
+            return leaderboardData;
+        }
+    }
 
     [Header("Pengaturan Time Attack")]
     [SerializeField] private float timeLimitSeconds = 60f;       // Batas waktu awal 60 detik
@@ -36,7 +56,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Pengaturan Free Roam")]
     [Tooltip("Layer rintangan yang akan dihilangkan pada mode Free Roam (otomatis mendeteksi layer 'Obstacle' jika dibiarkan Nothing)")]
-    [SerializeField] private LayerMask obstacleLayer;
+    [SerializeField] private LayerMask obstacle2Layer;
 
     private float timeRemaining;
     private int totalCheckpoints;
@@ -112,7 +132,7 @@ public class GameManager : MonoBehaviour
                 finish.gameObject.SetActive(false);
             }
 
-            SetObstaclesActive(false);
+            SetObstacles2Active(false);
 
             totalCheckpoints = 0;
 
@@ -138,9 +158,9 @@ public class GameManager : MonoBehaviour
     }
 
 
-    private void SetObstaclesActive(bool isActive)
+    private void SetObstacles2Active(bool isActive)
     {
-        int mask = ResolveObstacleLayerMask();
+        int mask = ResolveObstacle2LayerMask();
         if (mask == 0) return;
 
         GameObject[] allObjects = FindObjectsByType<GameObject>(FindObjectsInactive.Include, FindObjectsSortMode.None);
@@ -155,11 +175,11 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private int ResolveObstacleLayerMask()
+    private int ResolveObstacle2LayerMask()
     {
-        if (obstacleLayer.value != 0)
+        if (obstacle2Layer.value != 0)
         {
-            return obstacleLayer.value;
+            return obstacle2Layer.value;
         }
 
         for (int i = 0; i < 32; i++)
@@ -283,6 +303,7 @@ public class GameManager : MonoBehaviour
             {
                 LeaderboardData.RemoveAt(LeaderboardData.Count - 1);
             }
+            SaveLeaderboard();
         }
         OnGameWonEvent?.Invoke();
     }
@@ -311,4 +332,53 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
+
+
+    private static void LoadLeaderboard()
+    {
+        leaderboardData = new List<LeaderboardEntry>();
+        isLeaderboardLoaded = true;
+
+        string json = PlayerPrefs.GetString(LeaderboardPrefsKey, string.Empty);
+        if (string.IsNullOrEmpty(json)) return;
+
+        try
+        {
+            LeaderboardSaveData wrapper = JsonUtility.FromJson<LeaderboardSaveData>(json);
+            if (wrapper != null && wrapper.entries != null)
+            {
+                leaderboardData = wrapper.entries;
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"[GameManager] Gagal membaca data leaderboard tersimpan: {ex.Message}");
+        }
+    }
+
+    private static void SaveLeaderboard()
+    {
+        if (leaderboardData == null) return;
+
+        LeaderboardSaveData wrapper = new LeaderboardSaveData
+        {
+            entries = leaderboardData
+        };
+
+        string json = JsonUtility.ToJson(wrapper);
+        PlayerPrefs.SetString(LeaderboardPrefsKey, json);
+        PlayerPrefs.Save();
+    }
+
+    [ContextMenu("Reset Saved Leaderboard")]
+    public void ResetSavedLeaderboard()
+    {
+        leaderboardData = new List<LeaderboardEntry>();
+        isLeaderboardLoaded = true;
+        PlayerPrefs.DeleteKey(LeaderboardPrefsKey);
+        PlayerPrefs.Save();
+        Debug.Log("[GameManager] Data leaderboard tersimpan berhasil direset.");
+    }
+
+
 }
