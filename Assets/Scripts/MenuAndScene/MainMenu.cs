@@ -339,11 +339,11 @@ public class MainMenu : MonoBehaviour
 
         if (GameManager.LeaderboardData == null || GameManager.LeaderboardData.Count == 0)
         {
-            leaderboardText.text = "Belum Ada Catatan Rekor\n<size=12><color=#A0A0A0>(Khusus Time Attack 60s)</color></size>";
+            leaderboardText.text = "Belum Ada Catatan Rekor\n<size=25><color=#A0A0A0>(Khusus Time Attack 60s)</color></size>";
             return;
         }
 
-        string displayText = "<b>TOP RECORDS (TIME ATTACK 60S)</b>\n\n";
+        string displayText = "<b>TOP RECORDS TIME ATTACK 60S</b>\n\n";
         for (int i = 0; i < GameManager.LeaderboardData.Count; i++)
         {
             var record = GameManager.LeaderboardData[i];
