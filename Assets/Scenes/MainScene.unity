@@ -94,7 +94,7 @@ LightmapSettings:
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
   m_LightingDataAsset: {fileID: 112000000, guid: 6c66bf5b8dd3fe3458929e1b23f07896, type: 2}
-  m_LightingSettings: {fileID: 4890085278179872738, guid: c002c9f563881a14abe467891463113d, type: 2}
+  m_LightingSettings: {fileID: 4890085278179872738, guid: 825f7aff00d48394898fa52733ae991c, type: 2}
 --- !u!196 &4
 NavMeshSettings:
   serializedVersion: 2
@@ -2512,14 +2512,14 @@ MonoBehaviour:
       m_Calls: []
   m_text: Back to Menu
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e05bc3b7803986b47a1eef5b286c130a, type: 2}
+  m_sharedMaterial: {fileID: -519439489148571386, guid: e05bc3b7803986b47a1eef5b286c130a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
+    rgba: 4294965984
   m_fontColor: {r: 0.88, g: 0.98, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -2615,6 +2615,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -9206546125254767742, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8997694208905631593, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: -8724500974835444463, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -2711,6 +2719,18 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -8105673164916280637, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8092948688701415483, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8082179241710009093, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: -8053579752827455346, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -2719,6 +2739,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -7991319587916688185, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: -7943225393227631115, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -2726,6 +2750,26 @@ PrefabInstance:
     - target: {fileID: -7943225393227631115, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: -7914170578519774837, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -7898496576890867893, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -7808167122701135962, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -7661725700388039487, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -7533103090625675731, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -7519730879087321379, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
@@ -2743,6 +2787,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -7384042296397789626, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: -7220318868233628458, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -2758,6 +2806,18 @@ PrefabInstance:
     - target: {fileID: -7178974423375621616, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: -7173793757812780886, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -7154068716021070788, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -7120918017033958012, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -7118619696552940471, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
@@ -2799,6 +2859,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -6348138195626167242, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: -6332606269911779527, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -2815,6 +2879,26 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -6218507220573442494, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -6203497184347925423, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -6032417830708167258, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -6016440330312889050, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -5875243073302637022, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: -5863416366426207379, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -2822,6 +2906,10 @@ PrefabInstance:
     - target: {fileID: -5863416366426207379, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: -5834940560727038427, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -5778474932440115201, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
@@ -2831,6 +2919,30 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -5713654677814167082, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -5689591619033630261, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -5650475959608724601, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -5524668753069724022, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -5378513233422648980, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -5369958315803527928, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: -5296620997640873710, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -2838,6 +2950,10 @@ PrefabInstance:
     - target: {fileID: -5296620997640873710, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: -5267195938923854232, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -5230188754424054355, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
@@ -2847,6 +2963,14 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -5084730347337683984, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -5001004956886833410, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: -4993271017368365043, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -2854,6 +2978,10 @@ PrefabInstance:
     - target: {fileID: -4993271017368365043, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: -4857031321331304314, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -4651516458207740415, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
@@ -2887,6 +3015,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -4349079421683263485, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: -4208477900157101180, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -2903,6 +3035,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -4095226179527906252, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: -4086309317707820903, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -2911,6 +3047,14 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -3935329163425848220, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -3927236932540199289, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: -3848714951383219576, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -2918,6 +3062,18 @@ PrefabInstance:
     - target: {fileID: -3848714951383219576, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: -3816604731952874020, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -3685804994494305564, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -3465640333887770598, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -3443443074272099079, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
@@ -2935,6 +3091,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -3328493963702088813, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: -3239094118563185811, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -2950,6 +3110,10 @@ PrefabInstance:
     - target: {fileID: -3130616895474777360, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: -3101963001532995396, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -3079733115065313687, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
@@ -2983,6 +3147,14 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -2781221453166681020, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -2683953047577408708, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: -2615799960693018823, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -2998,6 +3170,10 @@ PrefabInstance:
     - target: {fileID: -2613564575974339651, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: -2511986967692394505, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -2499490387181398697, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
@@ -3031,6 +3207,18 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -2288488246967201895, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -2250674725305554174, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -2201348269474992781, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: -2198798630119237736, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -3063,6 +3251,22 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -1812579800908705407, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -1740029460673550116, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -1581808174726679855, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -1545635204157442653, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: -1535358740059943215, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -3079,6 +3283,14 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -1271759918354973068, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -1202450165120518204, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: -1192902171476304722, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -3086,6 +3298,10 @@ PrefabInstance:
     - target: {fileID: -1192902171476304722, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: -1169555371897513279, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -1034258024950325291, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
@@ -3102,6 +3318,14 @@ PrefabInstance:
     - target: {fileID: -1006641898020268188, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: -955926418857778933, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -948289223744123328, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -884269324292137114, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
@@ -3135,6 +3359,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -804641693247314892, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: -767735054007155009, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -3143,6 +3371,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -473700111520067260, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: -385632273552932049, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -3150,6 +3382,14 @@ PrefabInstance:
     - target: {fileID: -385632273552932049, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: -196130562946841981, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -173337971416147390, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -77847544321725043, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
@@ -3174,6 +3414,22 @@ PrefabInstance:
     - target: {fileID: 232972276660030765, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 261751327941851027, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 524294483907476425, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 648168259493303909, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 854769557686806510, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 884670987651028521, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
@@ -3219,6 +3475,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 1264118332800571762, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 1264810316220000507, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -3251,6 +3511,18 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 1959868250463651673, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1961079435916264873, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2035958537622116933, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2073275034971608534, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -3258,6 +3530,10 @@ PrefabInstance:
     - target: {fileID: 2073275034971608534, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2098365420646260687, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2118077725595742765, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
@@ -3267,6 +3543,30 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 2294503954458179619, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2322376867959289536, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2420757721081954833, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2556721639050601160, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2699440814422222928, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2791311928852424304, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2922617268924340029, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -3274,6 +3574,10 @@ PrefabInstance:
     - target: {fileID: 2922617268924340029, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2924075577501004656, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3028346619402418894, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
@@ -3283,6 +3587,18 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 3368974242081765211, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3374134324564615986, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3494551507719405388, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 3569503036037298204, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -3290,6 +3606,14 @@ PrefabInstance:
     - target: {fileID: 3569503036037298204, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3693404216999401820, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3725292684262530794, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3730049705637355136, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
@@ -3314,6 +3638,10 @@ PrefabInstance:
     - target: {fileID: 3816311091663400293, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3908097510113425566, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3923990791651298552, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
@@ -3347,6 +3675,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 4276385519354840387, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4337164272326909260, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -3355,6 +3687,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 4399570012439548009, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4424148529920703692, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -3362,6 +3698,18 @@ PrefabInstance:
     - target: {fileID: 4424148529920703692, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4497185135674682434, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4576014692365295296, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4599548769104243162, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4660970744849779025, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
@@ -3379,6 +3727,14 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 4747994723927602905, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4778774163305881454, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4841749944824631875, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -3394,6 +3750,10 @@ PrefabInstance:
     - target: {fileID: 4914446946555766522, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4991519759594128690, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5049246919862822299, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
@@ -3411,6 +3771,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 5253406830180968310, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 5284879076792437338, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -3418,6 +3782,10 @@ PrefabInstance:
     - target: {fileID: 5284879076792437338, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5421078771476257534, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5554116842327831852, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
@@ -3451,6 +3819,30 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 5756574347396221586, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5802623138372742198, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5857401345342956063, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5882060488816339782, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5944164595225770420, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6207496874456852752, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 6250278422913554397, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -3466,6 +3858,18 @@ PrefabInstance:
     - target: {fileID: 6313244578254501761, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6361147275722971179, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6368585613739066739, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6404255872530660340, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6562599913256002166, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
@@ -3507,6 +3911,18 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 6673401559732598152, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6691295512876158110, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6771739308742161079, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7028900260885344095, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -3523,6 +3939,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 7148617101698352759, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7156120496431630828, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -3530,6 +3950,10 @@ PrefabInstance:
     - target: {fileID: 7156120496431630828, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7161320850368782336, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7200751190563707125, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
@@ -3547,6 +3971,22 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 7367548436929449718, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7418650149322118092, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7437519472861856597, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7449936474030440390, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7485721052350431598, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -3563,6 +4003,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 7647395923435685569, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7782413653602069672, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -3578,6 +4022,14 @@ PrefabInstance:
     - target: {fileID: 7910528444307415532, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7968358225024218196, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8031770076477902974, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8033623108179872808, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
@@ -3603,6 +4055,14 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 8167808929828936650, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8245623251797362954, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8278531590011630424, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -3627,6 +4087,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 8715658286700069055, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8770473302453351357, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -3634,6 +4098,10 @@ PrefabInstance:
     - target: {fileID: 8770473302453351357, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8998795867360425454, guid: 084ba1548ae22e54fbe9cc378bf3aee6, type: 3}
+      propertyPath: m_ScaleInLightmap
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3797,9 +4265,9 @@ MonoBehaviour:
   showInputDebug: 1
   osdFont: {fileID: 0}
   warningIcon: {fileID: 2800000, guid: 46d12725d9c47dc489a3a8e17fa2c704, type: 3}
-  baseWarningDistance: 3
+  baseWarningDistance: 1.01
   speedDistanceMultiplier: 0.08
-  blinkSpeed: 8
+  blinkSpeed: 3
   warningLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -4086,8 +4554,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1, y: -134}
-  m_SizeDelta: {x: 160, y: 30}
+  m_AnchoredPosition: {x: -1, y: -183}
+  m_SizeDelta: {x: 221.7684, y: 44.456}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &359675714
 MonoBehaviour:
@@ -6069,8 +6537,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Average Speed :'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e05bc3b7803986b47a1eef5b286c130a, type: 2}
+  m_sharedMaterial: {fileID: -519439489148571386, guid: e05bc3b7803986b47a1eef5b286c130a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6133,7 +6601,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -68.245605, w: 0}
+  m_margin: {x: -21.255249, y: 0, z: -68.245605, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -6206,14 +6674,14 @@ MonoBehaviour:
       m_Calls: []
   m_text: Leaderboard
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e05bc3b7803986b47a1eef5b286c130a, type: 2}
+  m_sharedMaterial: {fileID: -519439489148571386, guid: e05bc3b7803986b47a1eef5b286c130a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
+    rgba: 4294965984
   m_fontColor: {r: 0.88, g: 0.98, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -6595,8 +7063,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 313, y: -65}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: 542.9127, y: -70}
+  m_SizeDelta: {x: 601.8254, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &837631369
 MonoBehaviour:
@@ -6620,8 +7088,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: WinAvgSpeedText
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e05bc3b7803986b47a1eef5b286c130a, type: 2}
+  m_sharedMaterial: {fileID: -519439489148571386, guid: e05bc3b7803986b47a1eef5b286c130a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6645,8 +7113,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30.8
-  m_fontSizeBase: 30.8
+  m_fontSize: 26
+  m_fontSizeBase: 26
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -6734,8 +7202,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 208, y: -134}
-  m_SizeDelta: {x: 160, y: 30}
+  m_AnchoredPosition: {x: 311, y: -182}
+  m_SizeDelta: {x: 234.9108, y: 44.456}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &840999755
 MonoBehaviour:
@@ -7524,8 +7992,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Score :'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e05bc3b7803986b47a1eef5b286c130a, type: 2}
+  m_sharedMaterial: {fileID: -519439489148571386, guid: e05bc3b7803986b47a1eef5b286c130a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7588,7 +8056,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -26.601807, w: 0}
+  m_margin: {x: -18.48288, y: 0, z: -26.601807, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -9046,8 +9514,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 140, y: 118}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: 122.90338, y: 118}
+  m_SizeDelta: {x: 234.1932, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1133098004
 MonoBehaviour:
@@ -9071,8 +9539,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Congratulations ! You've Won
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e05bc3b7803986b47a1eef5b286c130a, type: 2}
+  m_sharedMaterial: {fileID: -519439489148571386, guid: e05bc3b7803986b47a1eef5b286c130a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9135,7 +9603,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -256.8264, y: 0, z: -26.601807, w: 0}
+  m_margin: {x: -261.4471, y: 0, z: -26.601807, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -9199,7 +9667,7 @@ MonoBehaviour:
   drone: {fileID: 155721451}
   targetCamera: {fileID: 330585545}
   enableAntiAliasing: 1
-  speedForMaxEffect: 100.3
+  speedForMaxEffect: 35.2
   motionBlurScale: 1.5
   chromaticScale: 0.41
   adjustAmbient: 1
@@ -11322,7 +11790,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 298, y: -12}
+  m_AnchoredPosition: {x: 303, y: -19}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1456387621
@@ -11347,8 +11815,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: WinScoreText
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e05bc3b7803986b47a1eef5b286c130a, type: 2}
+  m_sharedMaterial: {fileID: -519439489148571386, guid: e05bc3b7803986b47a1eef5b286c130a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -11372,8 +11840,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30.8
-  m_fontSizeBase: 30.8
+  m_fontSize: 26
+  m_fontSizeBase: 26
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -11961,14 +12429,14 @@ MonoBehaviour:
       m_Calls: []
   m_text: Play Again
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e05bc3b7803986b47a1eef5b286c130a, type: 2}
+  m_sharedMaterial: {fileID: -519439489148571386, guid: e05bc3b7803986b47a1eef5b286c130a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
+    rgba: 4294965984
   m_fontColor: {r: 0.88, g: 0.98, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -13066,8 +13534,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Time Spent :'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e05bc3b7803986b47a1eef5b286c130a, type: 2}
+  m_sharedMaterial: {fileID: -519439489148571386, guid: e05bc3b7803986b47a1eef5b286c130a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -13130,7 +13598,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -26.601807, w: 0}
+  m_margin: {x: -21.25531, y: 0, z: -26.601807, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -14239,8 +14707,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -215, y: -134}
-  m_SizeDelta: {x: 160, y: 30}
+  m_AnchoredPosition: {x: -314, y: -181}
+  m_SizeDelta: {x: 250.6813, y: 44.4564}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1825272375
 MonoBehaviour:
@@ -15665,7 +16133,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 334, y: 34}
+  m_AnchoredPosition: {x: 324, y: 28}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2071241668
@@ -15690,8 +16158,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: WinTimeText
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e05bc3b7803986b47a1eef5b286c130a, type: 2}
+  m_sharedMaterial: {fileID: -519439489148571386, guid: e05bc3b7803986b47a1eef5b286c130a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -15715,8 +16183,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30.8
-  m_fontSizeBase: 30.8
+  m_fontSize: 26
+  m_fontSizeBase: 26
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
