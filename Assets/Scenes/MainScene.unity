@@ -94,7 +94,7 @@ LightmapSettings:
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
   m_LightingDataAsset: {fileID: 112000000, guid: 6c66bf5b8dd3fe3458929e1b23f07896, type: 2}
-  m_LightingSettings: {fileID: 4890085278179872738, guid: 825f7aff00d48394898fa52733ae991c, type: 2}
+  m_LightingSettings: {fileID: 4890085278179872738, guid: c002c9f563881a14abe467891463113d, type: 2}
 --- !u!196 &4
 NavMeshSettings:
   serializedVersion: 2
@@ -4263,7 +4263,7 @@ MonoBehaviour:
   osdColor: {r: 0.1, g: 1, b: 0.2, a: 0.85}
   warningColor: {r: 1, g: 0.2, b: 0.2, a: 0.9}
   showInputDebug: 1
-  osdFont: {fileID: 0}
+  osdFont: {fileID: 12800000, guid: d69e06cc057f1d54ba099fee61c09c79, type: 3}
   warningIcon: {fileID: 2800000, guid: 46d12725d9c47dc489a3a8e17fa2c704, type: 3}
   baseWarningDistance: 1.01
   speedDistanceMultiplier: 0.08
@@ -9667,9 +9667,9 @@ MonoBehaviour:
   drone: {fileID: 155721451}
   targetCamera: {fileID: 330585545}
   enableAntiAliasing: 1
-  speedForMaxEffect: 35.2
+  speedForMaxEffect: 60.3
   motionBlurScale: 1.5
-  chromaticScale: 0.41
+  chromaticScale: 0.365
   adjustAmbient: 1
   ambientSky: {r: 0.5, g: 0.58, b: 0.7, a: 1}
   ambientEquator: {r: 0.34, g: 0.38, b: 0.45, a: 1}

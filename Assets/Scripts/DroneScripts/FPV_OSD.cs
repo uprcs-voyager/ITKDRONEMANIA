@@ -145,8 +145,9 @@ public class FPV_OSD : MonoBehaviour
         {
             textStyle = new GUIStyle(GUI.skin.label)
             {
-                fontSize = 14,
-                fontStyle = FontStyle.Bold
+             font = osdFont,
+             fontSize = 18,
+             fontStyle = FontStyle.Normal
             };
             //textStyle.normal.textColor = osdColor;
         }
@@ -155,6 +156,7 @@ public class FPV_OSD : MonoBehaviour
         {
             bannerStyle = new GUIStyle(GUI.skin.label)
             {
+                font = osdFont,
                 fontSize = 24,
                 fontStyle = FontStyle.Bold,
                 alignment = TextAnchor.MiddleCenter

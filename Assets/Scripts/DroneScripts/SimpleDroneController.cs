@@ -316,12 +316,12 @@ public class SimpleDroneController : MonoBehaviour
             };
         }
 
-        string modeName = useSimpleControls ? "SIMPLE" : "DEFAULT (ACRO)";
-        string text = "KONTROL: " + modeName + "   [" + toggleKey + " / VIEW = GANTI]";
+        string modeName ="(ACRO)";
+        //string text = "KONTROL: " + modeName + "   [" + toggleKey + " / VIEW = GANTI]";
 
         GUI.color = hintTimer > 0f ? new Color(1f, 0.9f, 0.2f, 1f) : new Color(1f, 1f, 1f, 0.55f);
         hintStyle.fontSize = hintTimer > 0f ? 20 : 14;
-        GUI.Label(new Rect(30, 18, 700, 30), text, hintStyle);
+        //GUI.Label(new Rect(30, 18, 700, 30), hintStyle);
         GUI.color = Color.white;
     }
 }
